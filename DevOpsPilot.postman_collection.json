@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "DevOpsPilot API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/health"
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/dashboard"
+      }
+    },
+    {
+      "name": "List Projects",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/projects"
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Payment Service\",\n  \"repositoryUrl\": \"https://github.com/example/payment-service\",\n  \"description\": \"Demo Spring Boot service\",\n  \"environment\": \"DEVELOPMENT\"\n}"
+        },
+        "url": "http://localhost:8080/api/projects"
+      }
+    },
+    {
+      "name": "Trigger Simulated Pipeline (replace 1 with project ID)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/pipelines/trigger/1"
+      }
+    },
+    {
+      "name": "List Pipelines",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/pipelines"
+      }
+    },
+    {
+      "name": "Record Deployment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": 1,\n  \"environment\": \"STAGING\",\n  \"version\": \"v1.0.0\"\n}"
+        },
+        "url": "http://localhost:8080/api/deployments"
+      }
+    },
+    {
+      "name": "List Deployments",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/deployments"
+      }
+    }
+  ]
+}
